@@ -1081,6 +1081,9 @@
 
   var tabBtns = document.querySelectorAll(".tab");
   function setTab(name){
+    if(name !== "map" && drawer.classList.contains("open")){
+      drawer.classList.remove("open");
+    }
     document.body.dataset.tab = name;
     for(var i=0;i<tabBtns.length;i++){
       tabBtns[i].classList.toggle("on", tabBtns[i].getAttribute("data-tab") === name);
@@ -1215,11 +1218,8 @@
     function tryOpen(n){
       var target = byTitle[n.title];
       if(!target) return;
-      if(document.body.classList.contains("mobile")){
-        mstack.push(target); setTab("map"); renderMobile();
-      } else {
-        state.selected = target.id; render(); showDetail(target);
-      }
+      state.selected = target.id;
+      showDetail(target);
     }
 
     netCanvas.addEventListener("pointerdown", function(e){
@@ -1255,7 +1255,7 @@
       }
       if(drag){
         var dx = p.x - drag.x, dy = p.y - drag.y;
-        if(Math.abs(dx) + Math.abs(dy) > 4) drag.moved = true;
+        if(Math.abs(dx) + Math.abs(dy) > 8) drag.moved = true;
         net.x = drag.ox + dx; net.y = drag.oy + dy;
         return;
       }
