@@ -1085,6 +1085,7 @@
       drawer.classList.remove("open");
     }
     document.body.dataset.tab = name;
+    try { localStorage.setItem("mm-tab", name); } catch(e){}
     for(var i=0;i<tabBtns.length;i++){
       tabBtns[i].classList.toggle("on", tabBtns[i].getAttribute("data-tab") === name);
     }
@@ -1655,6 +1656,12 @@
   }
 
   render();  syncMode();
+  try {
+    var savedTab = localStorage.getItem("mm-tab");
+    if(savedTab && savedTab !== "map" && document.querySelector('.tab[data-tab="' + savedTab + '"]')){
+      setTab(savedTab);
+    }
+  } catch(e){}
   requestAnimationFrame(function(){ fitTo(); });
   window.addEventListener("resize", function(){ /* keep view */ });
 })();
